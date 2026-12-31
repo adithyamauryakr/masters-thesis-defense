@@ -10,6 +10,7 @@ const errs = new Set(), reels = [], A = '.slidev-page-active'
 const open = async () => {
   const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage() // own context: Slidev syncs tabs
   p.setDefaultTimeout(15000)
+  p.setDefaultNavigationTimeout(60000) // a laptop on battery can serve pages slowly
   p.on('pageerror', e => errs.add(e.message))
   p.on('console', m => m.type() === 'error' && errs.add(m.text()))
   p.on('console', m => m.text().includes('stalled') && console.log('  recovered:', m.text()))
@@ -57,7 +58,7 @@ const play = async ({ n, clicks, name }) => {
   console.log(`slide ${n} ${name}: clicks ${clicks}, ${ok ? 'stops at every cue' : `BAD ${got} vs ${cues}`}`)
   await p.context().close()
 }
-// three at a time: nine clips at once starve the video decoder, which never happens in a talk
-await Promise.all([1, 2, 3].map(async () => { for (let r; (r = reels.shift());) await play(r) }))
+// JOBS=1 on a slow laptop or on battery. Three at a time: nine clips at once starve the video decoder, which never happens in a talk
+await Promise.all(Array.from({ length: +(process.env.JOBS ?? 3) }, async () => { for (let r; (r = reels.shift());) await play(r) }))
 console.log(`${total} slides checked:`, errs.size ? [...errs] : 'no errors')
 await b.close()

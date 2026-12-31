@@ -286,58 +286,36 @@ reel: MechJson
 <!-- 50 s. Slow down. This is the "why ground truth" slide. -->
 
 ---
+clicks: 4
+---
 
 # A fair examiner: the evaluation
 
 <p class="slate" style="font-size:27px">Two correct answers can look different</p>
 
-<div class="ev">
-  <div class="box"><b class="slate">Prepare</b><p class="t">normalise</p><p>Write both sides the same way</p></div>
-  <div v-click class="box"><b class="gold">Step 1: align networks</b><p class="t">which species is which?</p>
-    <ol><li>WL hash</li><li>heavy-atom count</li><li><b>LLM judge</b></li></ol><p class="k gold">Hungarian algorithm</p></div>
-  <div v-click class="box"><b class="teal">Step 2: align atoms</b><p class="t">which atom is which?</p><p>Match the two molecular graphs</p><p class="k teal">isomorphism,<br>edit distance</p></div>
-  <div v-click class="box"><b class="rust">Mark</b><p class="t">score</p><p>Correct, missed, invented</p><p class="k rust">F1 score</p></div>
-</div>
+<EvalSteps />
 
-<style>
-.ev { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1fr; gap: 20px; margin-top: 30px; }
-.ev .box { height: 390px; padding: 24px 20px; position: relative; font-size: 28px; }
-.ev b { white-space: nowrap; }
-.ev .t { font-size: 25px; white-space: nowrap; color: var(--slate); margin: 2px 0 18px; }
-.ev ol { list-style: decimal; padding-left: 34px; } .ev p { margin: 8px 0; line-height: 1.3; }
-.ev .k { position: absolute; bottom: 14px; font-weight: 700; font-size: 27px; }
-</style>
+<p v-click="4" class="small" style="margin:12px 0 0"><b class="teal">This work:</b> standard tools, combined for reaction mechanisms</p>
 
-<!-- 45 s. Overview only. The next four slides show step 1, its first check, step 2 and the marking. -->
+<!-- 45 s. Overview only. The next three slides show steps 2, 4 and 5. Step 3 comes back with the results. -->
 
 ---
 layout: reel
 reel: NetworkAlign
 ---
 
-# Step 1: align the two mechanism networks
+# Step 2: pair the species of both networks
 
 <!--
-130 s. Entry: two networks. Click 1: labels do not help. Click 2: WL hash. Click 3: heavy atoms. Click 4: LLM judge. Click 5: Hungarian. Click 6: aligned.
--->
-
----
-layout: reel
-reel: WLHash
----
-
-# Check 1 in detail: the WL hash
-
-<!--
-55 s. Weisfeiler-Lehman (WL) hash. Entry: three C3H8O graphs. Click 1: label by element. Click 2: add neighbours. Click 3: hashes.
-The codes on screen are real WL hashes.
+130 s. Entry: two networks. Click 1: labels do not help. Click 2: same structure? Click 3: size clearly different? Click 4: unclear, ask an LLM. Click 5: best overall pairs. Click 6: aligned.
+Say the question first. The technical name is the small line below it.
 -->
 
 ---
 clicks: 2
 ---
 
-# Step 2: which atom is which?
+# Step 4: which atom is which?
 
 <AtomMap />
 
@@ -350,7 +328,7 @@ layout: reel
 reel: Scoring
 ---
 
-# Mark the answer: correct, missed or invented?
+# Step 5: correct, missed or invented?
 
 <!-- 50 s. Entry: the circles. Click 1: precision and recall. Click 2: F1. Example numbers, not results. -->
 
@@ -653,6 +631,18 @@ reel: Hungarian
 ---
 
 # How the Hungarian algorithm finds the minimum
+
+---
+layout: reel
+reel: WLHash
+---
+
+# Is it the same structure? The WL hash
+
+<!--
+55 s. Weisfeiler-Lehman (WL) hash. Entry: three C3H8O graphs. Click 1: label by element. Click 2: add neighbours. Click 3: hashes.
+The codes on screen are real WL hashes.
+-->
 
 ---
 

@@ -12,7 +12,7 @@ const cols: { t: string, k: string, d: string, c: string, key: [Atom[], Bond[]],
   { t: '2. Same skeleton', k: 'isomorphism of the skeleton', c: 'gold', d: 'Negative charge was lost',
     key: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['O', 225, 95, 2, '-'], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 2]]],
     ans: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['O', 225, 95, 2, 'lost'], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 2]]] },
-  { t: '3. Cheapest edits', k: 'graph edit distance', c: 'rust', d: 'OH on the wrong carbon',
+  { t: '3. Fewest changes', k: 'graph edit distance', c: 'rust', d: 'OH on the wrong carbon',
     key: [[['C', 50, 75, 0], ['C', 120, 35, 1], ['C', 190, 75, 2], ['O', 260, 35, 3]], [[0, 1, 1], [1, 2, 1], [2, 3, 1]]],
     ans: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['C', 225, 95, 2], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 1, true]]] },
 ]

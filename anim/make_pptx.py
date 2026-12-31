@@ -159,7 +159,7 @@ for n, c in keys:
 # sections, so the acts can be found quickly
 ids = [e.get("id") for e in prs.slides._sldIdLst]
 P14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
-starts = [("Act I", 1), ("Act II", 10), ("Act III", 21), ("Backup", 32)]
+starts = [("Act I", 1), ("Act II", 10), ("Act III", 20), ("Backup", 31)]
 sec = f'<p:ext xmlns:p="{P}" uri="{{521415D9-36F7-43E2-AB2F-B90AF26B5E84}}"><p14:sectionLst xmlns:p14="{P14}">'
 for i, (name, n) in enumerate(starts):
     a = first_of[n] - 1
@@ -176,4 +176,4 @@ cp = prs.core_properties
 cp.title, cp.author = "The Missing Middle", "Adithya Maurya K R"
 prs.save(ROOT / "defense.pptx")
 print(f"defense.pptx: {len(ids)} slides, {sum(bool(v) for v in clips.values())} clips, "
-      f"{(ROOT / 'defense.pptx').stat().st_size / 1e6:.0f} MB; backup slides start at {first_of[32]}, slide 33 is {first_of[33]}")
+      f"{(ROOT / 'defense.pptx').stat().st_size / 1e6:.0f} MB; backup slides start at {first_of[31]}; " + ", ".join(f"{n} is {first_of[n]}" for n in (32, 41, 42, 43, 44, 45)))

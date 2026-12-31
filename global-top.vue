@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// "10 / 31" during the talk; backup slides show their number only (press g, type it, Enter)
+// "10 / 30" during the talk; backup slides show their number only (press g, type it, Enter)
 import { useNav } from '@slidev/client'
 const { currentPage, currentLayout } = useNav()
-const TALK = 31 // last slide of the talk
+const TALK = 30 // last slide of the talk
 </script>
 <template>
   <div v-if="currentPage > 1" class="pg" :class="{ act: currentLayout === 'act' }">

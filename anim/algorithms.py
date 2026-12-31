@@ -113,7 +113,7 @@ class WLHash(Reel):
         names = VGroup(*[T(n, 26, SLATE).move_to([x, -2.45, 0]) for n, x in
                          zip(("propan-1-ol", "propan-1-ol", "methoxyethane"), xs)])
         self.play(FadeIn(names))
-        cap = recap(cap, "WL hash: a short code, independent of layout and numbering")
+        cap = recap(cap, "WL hash: a short code for a structure, a bit like an InChIKey")
         self.cue()
 
 
@@ -122,7 +122,7 @@ def formula(s, size=26, color=TEXT):
 
 
 class NetworkAlign(Reel):
-    """Step 1: which species corresponds to which? Ester hydrolysis, annotated and extracted."""
+    """Step 2: which species corresponds to which? Ester hydrolysis, annotated and extracted."""
 
     ESTER, HO, TI = "RCO<sub>2</sub>R'", "HO<sup>–</sup>", "tetrahedral"
     ACID, RO, CARB, ROH = "RCO<sub>2</sub>H", "R'O<sup>–</sup>", "RCO<sub>2</sub><sup>–</sup>", "R'OH"
@@ -255,8 +255,11 @@ class NetworkAlign(Reel):
         self.play(FadeIn(cap), run_time=0.6)
         self.cue()
 
-        def recap(old, t, col=TEXT):
-            new = T(t, 30, col).move_to(low)
+        def recap(old, t, col=TEXT, sub=None):
+            """new caption; sub: the technical name, small, below the plain words"""
+            new = VGroup(T(t, 30, col).move_to(low))
+            if sub:
+                new.add(T(sub, 24, SLATE).move_to(low + DOWN * 0.48))
             self.play(FadeOut(old), FadeIn(new), run_time=0.6)
             return new
 
@@ -294,7 +297,7 @@ class NetworkAlign(Reel):
         rh = VGroup(*[formula(f, 24, TEAL).move_to([x0 - 1.35, y0 - i * s, 0]) for i, f in enumerate((self.ACID, self.CARB, self.ROH))])
         ch = VGroup(*[M(f"M_0{j + 1}", 22, ROSE).move_to([x0 + k * 1.55, y0 + 0.85, 0]) for k, j in enumerate(pickR)])
         flat = [c for row in cells for c in row]
-        cap = recap(cap, "Every pair goes through three checks")
+        cap = recap(cap, "Each pair stops at the first check that can decide it")
         self.play(FadeIn(*flat, rh, ch), run_time=0.6)
         words = {}
 
@@ -309,13 +312,13 @@ class NetworkAlign(Reel):
                         an.append(AnimationGroup(cells[a][b].animate.set_fill(col, 0.32 if yes else 0.12), FadeIn(words[a, b])))
             self.play(LaggedStart(*an, lag_ratio=0.25), run_time=1.3)
 
-        cap = recap(cap, "Check 1, WL hash: same code, then confirmed atom by atom", TEAL)
+        cap = recap(cap, "Check 1: is it the same structure?", TEAL, "WL hash, then an exact graph comparison")
         check(1, TEAL)
         self.cue()
-        cap = recap(cap, "Check 2, heavy atoms: more than one apart, different molecule", SLATE)
+        cap = recap(cap, "Check 2: is the size clearly different?", TEXT, "more than one heavy atom apart")
         check(2, SLATE)
         self.cue()
-        cap = recap(cap, "Check 3, LLM judge: the same, with a lost charge", GOLD)
+        cap = recap(cap, "Check 3: still unclear? Ask an LLM", GOLD, "LLM judge: the same, with a lost charge")
         check(3, GOLD)
         self.cue()
 
@@ -325,7 +328,7 @@ class NetworkAlign(Reel):
         assert all(S[pickL[a], pickR[b]] for a, b in two)
         fits = {(a, b): T(f"{100 * fit[pickL[a], pickR[b]]:.0f}% fit", 23, TEXT).move_to(ctr(a, b) + DOWN * 0.24) for a, b in [*two, (2, 2)]}
         self.play(*[words[k].animate.shift(UP * 0.2) for k in fits], *[FadeIn(f) for f in fits.values()], run_time=0.9)
-        cap = recap(cap, "Hungarian algorithm: the best one-to-one pairing", TEAL)
+        cap = recap(cap, "Choose the best overall pairs", TEAL, "Hungarian algorithm: one partner each")
         lines = VGroup()
         for a in range(3):
             b = pickR.index(best[pickL[a]])
