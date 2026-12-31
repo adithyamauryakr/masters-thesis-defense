@@ -90,7 +90,7 @@ def curved(start, end, angle, color=RUST, w=6):
                        tip_length=0.24).set_z_index(4)
 
 
-# ---- the running example: HO(-) + CH3-Br -> HO-CH3 + Br(-) ----------------
+# ---- the running example: HO(-) + R1R2CH-Br -> HO-CHR1R2 + Br(-) -----------
 def hydroxide(charged=True, dots=True):
     g = VGroup(T("HO", 40, TEAL))
     if charged:
@@ -101,9 +101,9 @@ def hydroxide(charged=True, dots=True):
     return g
 
 
-def methyl(flip=0.0):
-    """Tetrahedral carbon with three H: one in the plane, one on a wedge (front), one on a hash (back).
-    flip: -1 leans left, 0 planar, 1 leans right. The front H stays in front, as in a real inversion."""
+def centre(flip=0.0):
+    """Stereocentre: R1 in the plane, R2 on a wedge (front), H on a hash (back).
+    flip: -1 leans left, 0 planar, 1 leans right. R2 stays in front, as in a real inversion."""
     c = T("C", 40)
     hs, ls = VGroup(), VGroup()
     for kind, v in (("plane", (0.33 * flip, 0.92)), ("wedge", (-0.30 + 0.38 * flip, -0.88 + 0.2 * max(0, -flip))),
@@ -121,7 +121,8 @@ def methyl(flip=0.0):
                 m, w = a + (b - a) * t, n * (0.012 + 0.073 * t)
                 bars.add(Polygon(m - u + w, m + u + w, m + u - w, m - u - w, stroke_width=0, fill_color=TEXT, fill_opacity=1))
             ls.add(bars)
-        hs.add(T("H", 30, TEXT).move_to(v))
+        g = {"plane": MT("R<sup>1</sup>", 30, VIOLET), "wedge": MT("R<sup>2</sup>", 30, GREEN), "hash": T("H", 30)}[kind]
+        hs.add(g.shift(v - g[0].get_center() + (np.array([-0.14, -0.16, 0]) if kind == "wedge" else 0)))      # the letter sits at the end of the bond, the superscript beside it
     return VGroup(c, ls, hs)
 
 
@@ -143,17 +144,17 @@ def film_pictures():
     def pic(*parts):
         return VGroup(*parts)
 
-    p1 = pic(hydroxide().move_to(LEFT * 1.5), methyl(-1),
+    p1 = pic(hydroxide().move_to(LEFT * 1.5), centre(-1),
              Line(RIGHT * 0.3, RIGHT * 0.95, color=TEXT, stroke_width=4),
              T("Br", 40, ROSE).move_to(RIGHT * 1.35))
     p2 = p1.copy()
     p2.add(curved([-1.0, 0.25, 0], [-0.2, 0.3, 0], -1.6),
            curved([0.62, 0.12, 0], [1.35, 0.35, 0], -1.9))
-    p3 = pic(hydroxide(False, False).move_to(LEFT * 1.5), methyl(0),
+    p3 = pic(hydroxide(False, False).move_to(LEFT * 1.5), centre(0),
              DashedLine(LEFT * 1.05, LEFT * 0.3, color=GOLD, stroke_width=5),
              DashedLine(RIGHT * 0.3, RIGHT * 1.0, color=GOLD, stroke_width=5),
              T("Br", 40, ROSE).move_to(RIGHT * 1.4))
-    p4 = pic(hydroxide(False, False).move_to(LEFT * 1.4), methyl(1),
+    p4 = pic(hydroxide(False, False).move_to(LEFT * 1.4), centre(1),
              Line(LEFT * 0.95, LEFT * 0.3, color=TEXT, stroke_width=4),
              T("Br", 40, ROSE).move_to(RIGHT * 1.5), minus(ROSE).move_to(RIGHT * 1.88 + UP * 0.24))
     p5 = p4.copy()

@@ -497,15 +497,22 @@ class Scoring(Reel):
         self.play(FadeIn(r1, shift=LEFT * 0.2))
         self.play(FadeIn(r2, shift=LEFT * 0.2))
         self.cue()
-        bx = RoundedRectangle(corner_radius=0.14, width=5.7, height=2.15, color=GOLD, stroke_width=4)
-        bx.move_to([3.55, -2.0, 0])
-        times = lambda: VGroup(*[Line([-a, -.065, 0], [a, .065, 0], color=TEXT, stroke_width=3) for a in (.065, -.065)])   # no such glyph in CMU
-        top = VGroup(T("2", 27), times(), T("Precision", 27), times(), T("Recall", 27)).arrange(RIGHT, buff=0.12)
-        bottom = T("Precision + Recall", 27)
-        bar = Line(LEFT * top.width / 2, RIGHT * top.width / 2, color=TEXT, stroke_width=3)
-        frac = VGroup(top, bar, bottom).arrange(DOWN, buff=0.12).move_to([1.0, -2.42, 0], aligned_edge=LEFT)
-        eq = T("=", 34).move_to([frac.get_right()[0] + 0.28, bar.get_y(), 0])
-        r3 = VGroup(T("F1 score", 36, GOLD).move_to([1.0, -1.38, 0], aligned_edge=LEFT), frac, eq,
-                    T(f"{f:.2f}", 42, GOLD).move_to([6.2, bar.get_y(), 0], aligned_edge=RIGHT))
+        bx = RoundedRectangle(corner_radius=0.14, width=5.7, height=2.05, color=GOLD, stroke_width=4)
+        bx.move_to([3.55, -1.95, 0])
+
+        def over(a, b, pad=0.08, buff=0.1):
+            """a fraction: a over b, the bar as wide as the wider one"""
+            w = max(a.width, b.width) / 2 + pad
+            return VGroup(a, Line(LEFT * w, RIGHT * w, color=TEXT, stroke_width=3), b).arrange(DOWN, buff=buff)
+
+        # harmonic mean; P and R wear the colours of their definitions above
+        inner = VGroup(over(T("1", 26), T("P", 28, ROSE)), T("+", 28), over(T("1", 26), T("R", 28, TEAL))).arrange(RIGHT, buff=0.16)
+        assert abs(2 / (1 / p + 1 / r) - f) < 1e-9
+        big = over(T("2", 30), inner, 0.1, 0.13)
+        r3 = VGroup(T("F1", 42, GOLD), T("=", 34), big, T("=", 34), T(f"{f:.2f}", 44, GOLD)).arrange(RIGHT, buff=0.25)
+        r3.move_to(bx)
+        for m in (r3[0], r3[1], r3[3], r3[4]):      # everything on the main fraction bar
+            m.set_y(big[1].get_y())
+        r3.move_to(bx)
         self.play(Create(bx), FadeIn(r3))
         self.cue()

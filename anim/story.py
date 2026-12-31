@@ -41,14 +41,14 @@ class RestoredMiddle(Reel):
 
 
 class CurvedArrows(Reel):
-    """SN2 at bromomethane: orbitals, curved arrows, transition state, inversion."""
+    """SN2 at a secondary bromide with a stereocentre: orbitals, curved arrows, transition state, inversion."""
 
     def construct(self):
         s, y = 1.5, 0.5
         low = DOWN * 2.75
         ho = hydroxide().scale(s)
         ho.shift(np.array([-3.7, y, 0]) - ho[0].get_center())
-        me = methyl(-1).scale(s, about_point=ORIGIN).shift([0, y, 0])
+        me = centre(-1).scale(s, about_point=ORIGIN).shift([0, y, 0])
         br = T("Br", 40, ROSE).scale(s).move_to([2.7, y, 0])
         cb = Line([0.4, y, 0], [2.1, y, 0], color=TEXT, stroke_width=6)
         l1 = VGroup(T("nucleophile", 28, TEAL), T("HOMO: lone pair n(O)", 26, SLATE)).arrange(DOWN, buff=0.14)
@@ -80,7 +80,7 @@ class CurvedArrows(Reel):
         fb = DashedLine([-2.35, y, 0], [-0.42, y, 0], color=GOLD, stroke_width=6)
         self.play(FadeOut(cap2, l1, l2, lobe, ll, a1, a2), run_time=0.5)
         self.play(ho[0].animate.shift(RIGHT * 0.45), FadeOut(ho[1]), ReplacementTransform(ho[2], fb),
-                  Transform(me, methyl(0).scale(s, about_point=ORIGIN).shift([0, y, 0])),
+                  Transform(me, centre(0).scale(s, about_point=ORIGIN).shift([0, y, 0])),
                   Transform(cb, DashedLine([0.42, y, 0], [2.35, y, 0], color=GOLD, stroke_width=6)),
                   br.animate.shift(RIGHT * 0.3), run_time=1.6)
 
@@ -91,7 +91,7 @@ class CurvedArrows(Reel):
         ts = VGroup(bracket(-4.4, 0.25), bracket(4.4, -0.25), T("‡", 40, SLATE).move_to([4.72, 2.3, 0]))
         for x in (-3.25, 3.0):
             ts.add(VGroup(T("δ", 28, GOLD), minus(GOLD, 0.15)).arrange(RIGHT, buff=0.06).move_to([x, 1.3, 0]))
-        cap3 = MT("Transition state: planar CH<sub>3</sub>, two partial bonds", 30).move_to(low)
+        cap3 = MT("Transition state: R<sup>1</sup>, R<sup>2</sup> and H in one plane, two partial bonds", 30).move_to(low)
         self.play(FadeIn(ts), FadeIn(cap3))
         self.cue()
 
@@ -101,7 +101,7 @@ class CurvedArrows(Reel):
         pair.next_to(end, LEFT, buff=0.14)
         self.play(FadeOut(ts, cap3), run_time=0.5)
         self.play(ho[0].animate.shift(RIGHT * 0.5), ReplacementTransform(fb, nb), FadeOut(cb),
-                  Transform(me, methyl(1).scale(s, about_point=ORIGIN).shift([0, y, 0])),
+                  Transform(me, centre(1).scale(s, about_point=ORIGIN).shift([0, y, 0])),
                   br.animate.move_to(end), FadeIn(pair), run_time=1.6)
         mn = minus(ROSE, 0.25).next_to(br, RIGHT, buff=0.1).shift(UP * 0.25)
         cap4 = T("One concerted step, inversion at carbon", 30).move_to(low)
