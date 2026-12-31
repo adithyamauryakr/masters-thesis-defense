@@ -1,0 +1,27 @@
+/* Palette = the thesis plots (burgundy1). Keep in step with anim/common.py. */
+@font-face { font-family: 'CMU'; src: url('/fonts/cmunss.ttf'); font-weight: 400; }
+@font-face { font-family: 'CMU'; src: url('/fonts/cmunsx.ttf'); font-weight: 700; }
+@font-face { font-family: 'CMU'; src: url('/fonts/cmunsi.ttf'); font-style: italic; }
+@font-face { font-family: 'CMU Mono'; src: url('/fonts/cmuntt.otf'); }
+:root {
+  --bg: #fff; --panel: #F4F0EC; --text: #26292E; --slate: #465A64; --line: #C9D1D5;
+  --rust: #A34C3F; --teal: #2D7D8B; --rose: #B4566A; --pink: #CF9186; --gold: #8F6110;
+}
+.slidev-layout { background: var(--bg); color: var(--text); font-family: 'CMU', sans-serif; font-size: 30px; line-height: 1.35; }
+.slidev-layout.sl { padding: 40px 64px 36px; height: 100%; position: relative; }
+.slidev-layout h1 { font-size: 46px; line-height: 1.15; font-weight: 700; margin: 0 0 18px; }
+:where(.slidev-layout) p { margin: 12px 0; }
+.slidev-layout code { font-family: 'CMU Mono', monospace; background: none; color: inherit; font-size: 1em; }
+.teal { color: var(--teal); } .rust { color: var(--rust); } .gold { color: var(--gold); } .slate { color: var(--slate); } .rose { color: var(--rose); }
+.small { font-size: 26px; } .src { font-size: 22px; color: var(--slate); } .foot { position: absolute; bottom: 14px; margin: 0; }
+.big { font-size: 72px; font-weight: 700; line-height: 1.05; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.box { background: var(--panel); border-radius: 14px; padding: 26px 30px; }
+.flow { display: flex; align-items: center; gap: 14px; }
+.flow .box { padding: 14px 20px; font-size: 26px; text-align: center; white-space: nowrap; }
+.flow .ai { background: var(--text); color: #fff; }
+.flow .out { background: none; box-shadow: inset 0 0 0 3px var(--teal); color: var(--teal); }
+.flow .ar { color: var(--slate); font-size: 26px; }
+.slidev-vclick-target { transition: opacity .35s ease, transform .35s ease; }
+.slidev-vclick-hidden { transform: translateY(8px); }
+.katex { font-size: 1em; }

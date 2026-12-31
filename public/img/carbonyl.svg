@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="480" height="360">
+  <rect width="120" height="90" fill="#fff"/>
+  <g fill="none" stroke="#26292E" stroke-width="2.4" stroke-linecap="round">
+    <path d="M57 54V30M63 54V30"/>
+    <path d="M60 55L32 71M60 55L88 71"/>
+    <path d="M68 44C88 44 90 18 73 17" stroke="#A34C3F"/>
+  </g>
+  <path d="M69 16.5L76 13L75.5 21Z" fill="#A34C3F"/>
+  <text x="60" y="24" font-family="Arial" font-size="16" text-anchor="middle" fill="#26292E">O</text>
+</svg>

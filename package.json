@@ -1,0 +1,18 @@
+{
+  "name": "thesis-defense",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "node export.mjs",
+    "serve": "vite preview --outDir dist --port 3132 --strictPort --open",
+    "pptx": "node capture.mjs && anim\\.venv\\Scripts\\python.exe anim\\make_pptx.py"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.5.2",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.66.1",
+    "vue": "^3.5.48"
+  }
+}

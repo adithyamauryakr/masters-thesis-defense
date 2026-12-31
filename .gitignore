@@ -1,0 +1,21 @@
+node_modules/
+dist/
+
+# Generated: npm run export / pptx, node check.mjs, anim/render.sh
+defense.pdf
+defense.pptx
+.pptx-build/
+shots/
+anim/.venv/
+anim/media/
+anim/media-*.log
+__pycache__/
+
+# Private: this repo is public. Delete a line to publish that file.
+NOTES.md
+screenshot.png
+
+.env*
+.vite/
+*.log
+.DS_Store
