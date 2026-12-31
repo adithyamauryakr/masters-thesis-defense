@@ -674,7 +674,7 @@ reel: Hungarian
 
 <FeatureMap />
 
-<p class="src foot">Coloured: occurs in the answer key. Darker: closer to the highest count in that column</p>
+<p class="src foot">Coloured: occurs in the answer key. Darker: closer to the highest count in that row</p>
 
 ---
 

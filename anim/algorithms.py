@@ -492,15 +492,20 @@ class Scoring(Reel):
                           T(f"{frac} = {val:.2f}", 34).move_to([6.25, y, 0], aligned_edge=RIGHT))
 
         p, r, f = tp / (tp + fp), tp / (tp + fn), 2 * tp / (2 * tp + fp + fn)
-        r1 = row(1.7, "Precision", "like purity: how much is correct", "7 / 9", p, ROSE)
-        r2 = row(0.2, "Recall", "like yield: how much is recovered", "7 / 10", r, TEAL)
+        r1 = row(1.7, "Precision", "share of extracted that is correct", "7 / 9", p, ROSE)
+        r2 = row(0.2, "Recall", "share of ground truth that was found", "7 / 10", r, TEAL)
         self.play(FadeIn(r1, shift=LEFT * 0.2))
         self.play(FadeIn(r2, shift=LEFT * 0.2))
         self.cue()
-        bx = RoundedRectangle(corner_radius=0.14, width=5.7, height=1.6, color=GOLD, stroke_width=4)
-        bx.move_to([3.55, -1.65, 0])
-        r3 = VGroup(T("F1 score", 38, GOLD).move_to([1.0, -1.4, 0], aligned_edge=LEFT),
-                    T("harmonic mean", 26, SLATE).move_to([1.0, -1.98, 0], aligned_edge=LEFT),
-                    T(f"{f:.2f}", 48, GOLD).move_to([6.2, -1.65, 0], aligned_edge=RIGHT))
+        bx = RoundedRectangle(corner_radius=0.14, width=5.7, height=2.15, color=GOLD, stroke_width=4)
+        bx.move_to([3.55, -2.0, 0])
+        times = lambda: VGroup(*[Line([-a, -.065, 0], [a, .065, 0], color=TEXT, stroke_width=3) for a in (.065, -.065)])   # no such glyph in CMU
+        top = VGroup(T("2", 27), times(), T("Precision", 27), times(), T("Recall", 27)).arrange(RIGHT, buff=0.12)
+        bottom = T("Precision + Recall", 27)
+        bar = Line(LEFT * top.width / 2, RIGHT * top.width / 2, color=TEXT, stroke_width=3)
+        frac = VGroup(top, bar, bottom).arrange(DOWN, buff=0.12).move_to([1.0, -2.42, 0], aligned_edge=LEFT)
+        eq = T("=", 34).move_to([frac.get_right()[0] + 0.28, bar.get_y(), 0])
+        r3 = VGroup(T("F1 score", 36, GOLD).move_to([1.0, -1.38, 0], aligned_edge=LEFT), frac, eq,
+                    T(f"{f:.2f}", 42, GOLD).move_to([6.2, bar.get_y(), 0], aligned_edge=RIGHT))
         self.play(Create(bx), FadeIn(r3))
         self.cue()

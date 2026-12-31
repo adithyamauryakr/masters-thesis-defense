@@ -13,15 +13,18 @@ const rows = [
 ]
 const blocks = [rows.slice(0, 3), rows.slice(3, 4), rows.slice(4)] // species, arrows, steps
 const on = (at: number) => $clicks.value >= at
+// a block's grid comes with its first row; the F1 axis sits under the last block shown
+const shown = (k: number) => on(blocks[k][0].at)
+const hasAxis = (k: number) => shown(k) && (k === blocks.length - 1 || !shown(k + 1))
 const pc = (v: number) => `${v * 100}%`
 </script>
 
 <template>
   <div class="ladder">
     <div v-for="(block, k) in blocks" :key="k" class="block">
-      <div class="plot">
-        <div v-for="t in [0, 0.2, 0.4, 0.6, 0.8, 1]" :key="t" class="rule" :class="{ base: !t }" :style="{ left: pc(t) }"><span v-if="k === blocks.length - 1">{{ t.toFixed(1) }}</span></div>
-        <div v-if="k === blocks.length - 1" class="axis">F1</div>
+      <div class="plot" :class="{ off: !shown(k) }">
+        <div v-for="t in [0, 0.2, 0.4, 0.6, 0.8, 1]" :key="t" class="rule" :class="{ base: !t }" :style="{ left: pc(t) }"><span v-if="hasAxis(k)">{{ t.toFixed(1) }}</span></div>
+        <div v-if="hasAxis(k)" class="axis">F1</div>
       </div>
       <div v-for="r in block" :key="r.n" class="r" :class="{ off: !on(r.at) }" :style="{ '--c': r.c }">
         <div class="n">{{ r.n }}</div>
@@ -38,7 +41,7 @@ const pc = (v: number) => `${v * 100}%`
 <style scoped>
 .ladder { display: grid; gap: 38px; margin: 26px 0 70px; }
 .block { position: relative; }
-.plot { position: absolute; left: 324px; right: 104px; top: 0; bottom: 0; }
+.plot { position: absolute; left: 324px; right: 104px; top: 0; bottom: 0; transition: opacity .35s; }
 .rule { position: absolute; top: 0; bottom: 0; border-left: 1px solid #E6EAEC; }
 .rule.base { border-left: 2px solid var(--line); }
 .rule span { position: absolute; top: 100%; margin-top: 4px; width: 60px; left: -30px; text-align: center; font-size: 22px; line-height: 26px; color: var(--slate); }

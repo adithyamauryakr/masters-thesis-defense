@@ -51,10 +51,10 @@ FEAT = {"Alternative pathways": "Competing paths", "Dative / ionic / haptic": "D
         "Partial bonds (TS)": "Partial bonds", "Conditions on steps": "Conditions", "Selectivity labels": "Selectivity"}
 RXN = {"clemmensen_reduction": "Clemmensen", "dakin_west_reaction": "Dakin–West", "corey_fuchs_alkyne_synthesis": "Corey–Fuchs",
        "bartoli_indole_synthesis": "Bartoli indole", "doering_laflamme_allene_synthesis": "Doering–LaFlamme", "roush_asymmetric_allylation": "Roush allylation",
-       "claisen_rearrangement": "Claisen", "aldol_reaction": "Aldol", "demjanov_and_tiffeneau_demjanov_rearrangement": "Tiffeneau–Demjanov",
+       "claisen_rearrangement": "Claisen", "aldol_reaction": "Aldol", "demjanov_and_tiffeneau_demjanov_rearrangement": "Demjanov",
        "enyne_metathesis": "Enyne metathesis", "gabriel_synthesis": "Gabriel", "corey_winter_olefination": "Corey–Winter",
-       "brown_hydroboration_reaction": "Brown hydroboration", "dieckmann_condensation": "Dieckmann", "d_tz_benzannulation_reaction": "Dötz benzannulation",
-       "cornforth_rearrangement": "Cornforth", "bergman_cycloaromatization_reaction": "Bergman", "buchner_method_of_ring_expansion": "Buchner ring expansion",
+       "brown_hydroboration_reaction": "Hydroboration", "dieckmann_condensation": "Dieckmann", "d_tz_benzannulation_reaction": "Dötz",
+       "cornforth_rearrangement": "Cornforth", "bergman_cycloaromatization_reaction": "Bergman", "buchner_method_of_ring_expansion": "Buchner",
        "criegee_oxidation": "Criegee oxidation", "claisen_ireland_rearrangement": "Claisen–Ireland", "curtius_rearrangement": "Curtius",
        "cope_elimination_cope_reaction": "Cope elimination"}
 by = {r["reaction"]: r for r in gt}
