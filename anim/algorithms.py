@@ -107,13 +107,13 @@ class WLHash(Reel):
         hs = VGroup(*[M(h, 34, c).move_to([x, -1.45, 0])
                       for h, x, c in zip(hashes, xs, (TEAL, TEAL, RUST))])
         self.play(LaggedStart(*[TransformFromCopy(b, h) for b, h in zip(nbar, hs)], lag_ratio=0.2))
-        v1 = T("same hash: accept", 26, TEAL).move_to([0, -2.02, 0])
+        v1 = T("same hash, then confirmed", 26, TEAL).move_to([0, -2.02, 0])
         v2 = T("different hash: check 2", 26, RUST).move_to([4.4, -2.02, 0])
         self.play(FadeIn(v1), FadeIn(v2))
         names = VGroup(*[T(n, 26, SLATE).move_to([x, -2.45, 0]) for n, x in
                          zip(("propan-1-ol", "propan-1-ol", "methoxyethane"), xs)])
         self.play(FadeIn(names))
-        cap = recap(cap, "WL hash: a short code, independent of the drawing")
+        cap = recap(cap, "WL hash: a short code, independent of layout and numbering")
         self.cue()
 
 
@@ -152,7 +152,7 @@ class NetworkAlign(Reel):
             for j in range(n):
                 if code(K[i]) == code(A[j]):
                     by[i, j], S[i, j], I[i, j] = 1, 1, 1
-                elif len(K[i]) != len(A[j]):
+                elif abs(len(K[i]) - len(A[j])) > 1:   # one atom apart is left to the judge
                     by[i, j] = 2
                 else:           # stands in for the LLM judge: only a charge differs, so forgive it
                     by[i, j] = 3
@@ -309,10 +309,10 @@ class NetworkAlign(Reel):
                         an.append(AnimationGroup(cells[a][b].animate.set_fill(col, 0.32 if yes else 0.12), FadeIn(words[a, b])))
             self.play(LaggedStart(*an, lag_ratio=0.25), run_time=1.3)
 
-        cap = recap(cap, "Check 1, WL hash: same code, same molecule", TEAL)
+        cap = recap(cap, "Check 1, WL hash: same code, then confirmed atom by atom", TEAL)
         check(1, TEAL)
         self.cue()
-        cap = recap(cap, "Check 2, heavy atoms: different number, different molecule", SLATE)
+        cap = recap(cap, "Check 2, heavy atoms: more than one apart, different molecule", SLATE)
         check(2, SLATE)
         self.cue()
         cap = recap(cap, "Check 3, LLM judge: the same, with a lost charge", GOLD)

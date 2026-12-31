@@ -19,3 +19,4 @@ screenshot.png
 .vite/
 *.log
 .DS_Store
+CLAUDE.md

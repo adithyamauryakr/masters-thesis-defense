@@ -2,16 +2,16 @@
 // Which atom is which? The three ways of the thesis (methods chapter, scoring), first one that works wins.
 import { useSlideContext } from '@slidev/client'
 const { $clicks } = useSlideContext()
-type Atom = [string, number, number, number] // element, x, y, colour = partner
+type Atom = [string, number, number, number, string?] // element, x, y, colour = partner, "-" = charged, "lost" = charge misread
 type Bond = [number, number, number, boolean?] // atoms, order, wrong
 const pal = ['#8F6110', '#7562A8', '#4F8F5F', '#A34C3F']
 const cols: { t: string, k: string, d: string, c: string, key: [Atom[], Bond[]], ans: [Atom[], Bond[]] }[] = [
   { t: '1. Exact match', k: 'graph isomorphism', c: 'teal', d: 'Only the drawing differs',
     key: [[['C', 50, 75, 0], ['C', 120, 35, 1], ['C', 190, 75, 2], ['O', 260, 35, 3]], [[0, 1, 1], [1, 2, 1], [2, 3, 1]]],
     ans: [[['C', 210, 100, 0], ['C', 210, 25, 1], ['C', 135, 25, 2], ['O', 80, 75, 3]], [[0, 1, 1], [1, 2, 1], [2, 3, 1]]] },
-  { t: '2. Same skeleton', k: 'isomorphism of the skeleton', c: 'gold', d: 'C=O misread as C–O',
-    key: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['C', 225, 95, 2], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 2]]],
-    ans: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['C', 225, 95, 2], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 1, true]]] },
+  { t: '2. Same skeleton', k: 'isomorphism of the skeleton', c: 'gold', d: 'Negative charge was lost',
+    key: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['O', 225, 95, 2, '-'], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 2]]],
+    ans: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['O', 225, 95, 2, 'lost'], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 2]]] },
   { t: '3. Cheapest edits', k: 'graph edit distance', c: 'rust', d: 'OH on the wrong carbon',
     key: [[['C', 50, 75, 0], ['C', 120, 35, 1], ['C', 190, 75, 2], ['O', 260, 35, 3]], [[0, 1, 1], [1, 2, 1], [2, 3, 1]]],
     ans: [[['C', 85, 95, 0], ['C', 155, 65, 1], ['C', 225, 95, 2], ['O', 155, 0, 3]], [[0, 1, 1], [1, 2, 1], [1, 3, 1, true]]] },
@@ -34,6 +34,8 @@ const cols: { t: string, k: string, d: string, c: string, key: [Atom[], Bond[]],
             <circle :cx="a[1]" :cy="a[2]" r="21" style="fill:#fff" />
             <circle :cx="a[1]" :cy="a[2]" r="21" :style="{ fill: pal[a[3]], fillOpacity: .38, stroke: pal[a[3]], strokeWidth: '3px' }" />
             <text :x="a[1]" :y="a[2] + 8">{{ a[0] }}</text>
+            <line v-if="a[4] === '-'" :x1="a[1] + 24" :x2="a[1] + 38" :y1="a[2] - 20" :y2="a[2] - 20" style="stroke:#26292E; stroke-width:3.5px" />
+            <circle v-if="a[4] === 'lost'" :cx="a[1] + 31" :cy="a[2] - 20" r="11" style="fill:none; stroke:#A34C3F; stroke-width:4px; stroke-dasharray:1 6; stroke-linecap:round" />
           </g>
         </svg>
       </template>

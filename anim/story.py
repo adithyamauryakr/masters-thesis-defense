@@ -112,7 +112,8 @@ class CurvedArrows(Reel):
 class PixelsNotChemistry(Reel):
     def construct(self):
         from PIL import Image
-        src = Path(__file__).resolve().parents[3] / "figures/appendix/dieckmann_condensation.png"
+        root = Path(__file__).resolve().parents[1]      # the thesis is two levels up, or next door in ../report
+        src = next(p for p in (root / t / "figures/appendix/dieckmann_condensation.png" for t in ("../..", "../report")) if p.exists())
         im = Image.open(src).convert("RGB").crop((36, 56, 276, 236))      # 240 x 180
         # draw the curved arrows of the crop at full size
         def mob(img, px):
@@ -129,7 +130,7 @@ class PixelsNotChemistry(Reel):
         self.play(LaggedStart(*[FadeIn(p, shift=LEFT * 0.2) for p in pts], lag_ratio=0.5))
         self.cue()
 
-        comp = T("What the LLM is given", 30, RUST).move_to(you)
+        comp = T("What the LLM is given (simplified)", 27, RUST).move_to(you)
         cur = sharp
         self.play(FadeOut(pts), FadeTransform(you, comp))
         for px in ((80, 60), (40, 30)):

@@ -341,9 +341,9 @@ clicks: 2
 
 <AtomMap />
 
-<p class="small" style="margin:14px 0 0">Same colour: same atom. Dotted red: misread bond</p>
+<p class="small" style="margin:14px 0 0">Same colour: same atom. Dotted red: misread</p>
 
-<!-- 45 s. Tried in this order. Entry: exact. Click 1: skeleton. Click 2: edit distance. -->
+<!-- 45 s. Tried in this order. Entry: exact. Click 1: skeleton (elements, bonds and bond orders agree). Click 2: edit distance. -->
 
 ---
 layout: reel
@@ -369,7 +369,7 @@ clicks: 1
 
 <ModelBars />
 
-<p class="src foot">Macro F1, 22 reactions, canonical scoring. Zero-shot: no solved examples</p>
+<p class="src foot">Macro F1, 22 reactions, canonical scoring. Zero-shot: no solved examples. Gemma: 2 of 22 requests failed, scored 0</p>
 
 <!-- 65 s. Entry: two proprietary models. Click 1: the two open-weight models. Small open models: 27 and 31 billion parameters. -->
 
@@ -390,16 +390,21 @@ clicks: 1
   <p class="slate">Strict scoring calls this an error</p>
 </div>
 <div v-click>
-  <p style="margin-top:0"><b>Canonical rules:</b> one agreed way to write equivalent structures</p>
-  <div class="box mt-4">Exact molecule
-    <div class="flow mt-2"><span class="big slate" style="font-size:54px">0.49</span><span class="ar">→</span><span class="big teal">0.67</span></div></div>
-  <div class="box mt-5">Curved arrow
-    <div class="flow mt-2"><span class="big slate" style="font-size:54px">0.49</span><span class="ar">→</span><span class="big teal">0.72</span></div></div>
-  <p class="slate">F1, same answers: strict → canonical</p>
+  <p style="margin-top:0"><b>Canonical rules</b> <span class="slate">(F1, strict → canonical)</span></p>
+  <div class="box gain">Exact molecule
+    <div class="flow"><span class="big slate" style="font-size:54px">0.49</span><span class="ar">→</span><span class="big teal">0.67</span></div>
+    <p class="slate">Mostly: labels such as “leaving group” no longer count</p></div>
+  <div class="box gain">Curved arrow
+    <div class="flow"><span class="big slate" style="font-size:54px">0.49</span><span class="ar">→</span><span class="big teal">0.72</span></div>
+    <p class="slate">Mostly: its step need not match exactly</p></div>
 </div>
 </div>
 
-<!-- 55 s. We did not change any answer. We changed the scoring so it follows chemistry. Same rules for every model. -->
+<p class="src foot">Same answers, same rules for every model. Rules written after seeing errors on these 22 reactions</p>
+
+<style>.gain { margin-top: 16px; padding: 18px 26px; } .gain p { font-size: 26px; line-height: 1.25; margin: 6px 0 0; }</style>
+
+<!-- 55 s. Kekulé is the easiest example, not the main source of the gain. Say where the gain comes from. -->
 
 ---
 clicks: 2
@@ -415,24 +420,26 @@ clicks: 2
 
 ---
 
-# SVG input helps with stereochemistry
+# A good SVG helps Claude with stereochemistry
 
 <div class="cols mt-8">
-<div class="box" style="height:380px">
+<div class="box" style="height:440px">
   <b class="gold">SVG drawn by GPT-6 Astra</b>
   <p class="big gold mt-4">+0.13</p>
-  <p>F1 on <b>wedges and hashes</b>, read by Claude Opus 5.5</p>
-  <p class="slate">95% CI 0.05 to 0.22</p>
+  <p>F1 on <b>wedges and hashes</b>, Claude Opus 5.5 against its zero-shot</p>
+  <p class="slate">95% CI 0.05 to 0.22, 9 reactions</p>
+  <p class="slate">No gain from Claude’s own SVG, or for GPT</p>
 </div>
-<div v-click class="box" style="height:380px">
+<div v-click class="box" style="height:440px">
   <b class="rust">Staged workflow</b>
   <p class="big rust mt-4">0.77 → 0.83</p>
-  <p>F1 on <b>curved arrows</b>, against the best single call</p>
+  <p>F1 on <b>curved arrows</b>, Claude Opus 5.5 against its best single call</p>
   <p class="slate">10 reactions: promising, not confirmed</p>
+  <p class="slate">GPT’s run was cut short</p>
 </div>
 </div>
 
-<!-- 50 s. Be careful with the claim on the right: ten reactions. -->
+<!-- 50 s. Claude only, on both sides. Be careful with the claim on the right: ten reactions. -->
 
 ---
 
@@ -484,7 +491,7 @@ clicks: 2
 <div class="concl">
   <div><b class="teal">Zero-shot extraction works</b><div class="num"><b class="teal">0.67–0.72</b><span>exact-molecule F1</span></div></div>
   <div v-click><b class="gold">Evaluation must be canonical</b><div class="num"><b class="gold">0.49 → 0.67</b><span>strict → canonical</span></div></div>
-  <div v-click><b class="slate">SVG input helps stereochemistry</b><div class="num"><b class="slate">+0.13</b><span>bond-stereo F1, Claude</span></div></div>
+  <div v-click><b class="slate">A good SVG helps Claude with stereo</b><div class="num"><b class="slate">+0.13</b><span>bond-stereo F1, GPT’s SVG</span></div></div>
   <div v-click><b class="rust">Connectivity is the bottleneck</b><div class="num"><b class="rust">0.86 → 0.72</b><span>found → connectivity</span></div></div>
 </div>
 
@@ -512,12 +519,13 @@ reel: RestoredMiddle
 
 # Acknowledgements
 
-<div class="cols" style="margin-top:40px">
+<div class="cols" style="margin-top:20px">
 <div>
   <b class="teal">People</b>
   <p class="mt-6"><b>Dr. Kevin Jablonka</b><br><span class="slate">supervisor</span></p>
   <p class="mt-6"><b>Martiño Ríos García</b><br><span class="slate">co-supervisor</span></p>
-  <p class="mt-6">The research group, my friends and my family</p>
+  <p class="mt-6"><b>School of Chemical Sciences, CEBS</b><br><span class="slate">all faculty, for supporting my research stay</span></p>
+  <p class="mt-6">My research group, friends and family</p>
 </div>
 <div>
   <b class="gold">Resources</b>
@@ -554,7 +562,7 @@ act: Backup
 
 <DotPlot kind="components" />
 
-<p class="src foot">Macro F1, zero-shot, 22 reactions, canonical scoring. Hollow: open-weight models</p>
+<p class="src foot">Macro F1, zero-shot, 22 reactions, canonical scoring. Hollow: open-weight. Gemma: 2 of 22 requests failed, scored 0</p>
 
 ---
 
@@ -652,21 +660,21 @@ reel: Hungarian
 
 <div class="mt-8">
 
-**Same molecule, different hash:** impossible after normalising.
+**Same molecule, different hash:** possible, for example two Kekulé drawings. The LLM judge decides.
 
-**Different molecules, same hash:** rare, for example decalin and bicyclopentyl.
+**Different molecules, same hash:** rare, for example decalin and bicyclopentyl. An exact graph comparison catches it.
 
-**Different hash:** not a rejection. The pair goes on to checks 2 and 3.
+**Different hash:** not a rejection. The pair goes on to checks 2 and 3. Check 2 rejects it only if the heavy atoms differ by more than one.
 
 </div>
 
 ---
 
-# What the 22 reactions cover
+# <span style="font-size:37px">What the 22<br>reactions cover</span>
 
-<DotPlot kind="features" />
+<FeatureMap />
 
-<p class="src foot">Number of the 22 reactions that contain each feature</p>
+<p class="src foot">Coloured: occurs in the answer key. Darker: closer to the highest count in that column</p>
 
 ---
 
@@ -675,8 +683,8 @@ reel: Hungarian
 | | MechParser (2026) | This work |
 |---|---|---|
 | Approach | trained for the task | general LLMs, no training |
-| Output | SMSMARTS, step by step | MechJSON, a network |
-| Scope | one connected scheme | branches and cycles |
+| Output | SM-SMARTS, step by step | MechJSON, a network |
+| Test set | 151 diagrams | 22 schemes |
 | Stereochemistry, conditions | not modelled | represented |
 | Arrow F1, own test set | 0.89 | 0.83 (best zero-shot) |
 

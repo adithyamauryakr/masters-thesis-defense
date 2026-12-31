@@ -1,4 +1,4 @@
-"""Numbers for the dot plots on the backup slides, read from the thesis results.
+"""Numbers for the dot plots and the heatmap on the backup slides, read from the thesis results.
 
     anim/.venv/Scripts/python.exe anim/plot_data.py   ->  plot_data.json
 """
@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-tex = (ROOT / "../../generated/results_commands.tex").read_text("utf8")
+THESIS = next(p for p in (ROOT / "../..", ROOT / "../report") if (p / "generated").exists())   # original folder, or this copy
+tex = (THESIS / "generated/results_commands.tex").read_text("utf8")
 raw = {k: float(v) for k, v in re.findall(r"\\newcommand\{\\(\w+)Raw\}\{(-?[\d.]+)\}", tex)}
 
 COMP = {"Mol": "Species found", "Exact": "Exact molecule", "Atoms": "Atoms", "Bonds": "Bonds", "Charge": "Formal charges",
@@ -42,11 +43,23 @@ for name, lv in LADDER.items():
 WITH_CONN = {"Mol": "Species found", "Conn": "Connectivity", **{k: v for k, v in COMP.items() if k != "Mol"}}
 out["models"] = [{"name": n, "v": [raw[f"{m}Shared{k}FMacro"] for m in ("Claude", "Gpt")]} for k, n in WITH_CONN.items()]
 out["canon"] = [{"name": n, "v": [raw[f"Strict{k}FMacro"], raw[f"Shared{k}FMacro"]]} for k, n in WITH_CONN.items()]
-with open(ROOT / "../../figures/results/00_ground_truth/features_per_reaction.csv", encoding="utf8") as fh:
+with open(THESIS / "figures/results/00_ground_truth/features_per_reaction.csv", encoding="utf8") as fh:
     gt = list(csv.DictReader(fh))
 assert len(gt) == 22
-FEAT = {"Conditions on steps": "Conditions", "Formal charges": "Formal charges", "Stereo wedges": "Stereo wedges", "Resonance": "Resonance",
-        "Transition states": "Transition states", "Equilibria": "Equilibria", "Alternative pathways": "Competing paths", "Metals": "Metals", "Radical arrows": "Radical arrows"}
-out["features"] = sorted(({"name": n, "v": [sum(float(r[k]) > 0 for r in gt)]} for k, n in FEAT.items()), key=lambda r: -r["v"][0])
+# rows and columns in the order of the thesis heatmap; names shortened to fit the slide
+FEAT = {"Alternative pathways": "Competing paths", "Dative / ionic / haptic": "Dative, haptic", "Partial charges (δ±)": "Partial charges",
+        "Partial bonds (TS)": "Partial bonds", "Conditions on steps": "Conditions", "Selectivity labels": "Selectivity"}
+RXN = {"clemmensen_reduction": "Clemmensen", "dakin_west_reaction": "Dakin–West", "corey_fuchs_alkyne_synthesis": "Corey–Fuchs",
+       "bartoli_indole_synthesis": "Bartoli indole", "doering_laflamme_allene_synthesis": "Doering–LaFlamme", "roush_asymmetric_allylation": "Roush allylation",
+       "claisen_rearrangement": "Claisen", "aldol_reaction": "Aldol", "demjanov_and_tiffeneau_demjanov_rearrangement": "Tiffeneau–Demjanov",
+       "enyne_metathesis": "Enyne metathesis", "gabriel_synthesis": "Gabriel", "corey_winter_olefination": "Corey–Winter",
+       "brown_hydroboration_reaction": "Brown hydroboration", "dieckmann_condensation": "Dieckmann", "d_tz_benzannulation_reaction": "Dötz benzannulation",
+       "cornforth_rearrangement": "Cornforth", "bergman_cycloaromatization_reaction": "Bergman", "buchner_method_of_ring_expansion": "Buchner ring expansion",
+       "criegee_oxidation": "Criegee oxidation", "claisen_ireland_rearrangement": "Claisen–Ireland", "curtius_rearrangement": "Curtius",
+       "cope_elimination_cope_reaction": "Cope elimination"}
+by = {r["reaction"]: r for r in gt}
+assert set(by) == set(RXN)
+cols = [c for c in gt[0] if c != "reaction"]
+out["features"] = {"cols": [FEAT.get(c, c) for c in cols], "rows": [{"name": n, "v": [int(by[k][c]) for c in cols]} for k, n in RXN.items()]}
 (ROOT / "plot_data.json").write_text(json.dumps(out, indent=1), "utf8")
 print("plot_data.json written")

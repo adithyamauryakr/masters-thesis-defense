@@ -2,7 +2,7 @@
 // Dot plots of the backup slides. Numbers: plot_data.json, written by anim/plot_data.py
 import data from '../plot_data.json'
 type Mark = { name: string, c: string, shape?: 'ring' | 'diamond' | 'small' }
-const props = defineProps<{ kind: 'components' | 'svg' | 'errors' | 'molLadder' | 'arrowLadder' | 'models' | 'canon' | 'features' }>()
+const props = defineProps<{ kind: 'components' | 'svg' | 'errors' | 'molLadder' | 'arrowLadder' | 'models' | 'canon' }>()
 const PROP = ['Claude Opus 5.5', 'GPT-6 Astra']
 const variants = (d: Record<'Claude' | 'Gpt', { name: string, v: number[] }[]>) => {
   const im: Mark = { name: 'image prompting, 6 variants', c: '#2D7D8B', shape: 'small' }, svg: Mark = { name: 'SVG drawn by GPT-6 Astra', c: '#A34C3F', shape: 'diamond' }
@@ -24,7 +24,6 @@ const spec: Record<string, { panels: { title?: string, rows: { name: string, v: 
     const marks: Mark[] = [{ name: 'strict', c: '#465A64', shape: 'ring' }, { name: 'canonical', c: '#2D7D8B' }]
     return { panels: [{ rows: data.canon }], marks, legend: marks, min: 0.4, max: 1, step: 0.1, axis: 'F1' }
   })(),
-  features: { panels: [{ rows: data.features }], marks: [{ name: '', c: '#2D7D8B' }], legend: [], min: 0, max: 22, step: 2, axis: 'reactions' },
   errors: (() => {
     const marks: Mark[] = [{ name: 'missed (in the key, not in the answer)', c: '#8F6110' }, { name: 'invented (in the answer, not in the key)', c: '#A34C3F', shape: 'ring' }]
     return { panels: [{ title: PROP[0], rows: data.errors.Claude }, { title: PROP[1], rows: data.errors.Gpt }], marks, legend: marks, min: 0, max: 0.4, step: 0.1, axis: 'share of all items' }
@@ -35,7 +34,7 @@ const x = (p: number, v: number) => L + p * (W + GAP) + (v - s.min) / (s.max - s
 const rows = s.panels[0].rows.length, PITCH = Math.min(62, 390 / rows)
 const y = (r: number) => 64 + r * PITCH, B = y(rows - 1) + 30 // bottom of the grid
 const ticks = Array.from({ length: Math.round((s.max - s.min) / s.step) + 1 }, (_, i) => s.min + i * s.step)
-const fmt = (t: number) => props.kind === 'features' ? String(t) : props.kind === 'errors' ? `${Math.round(t * 100)}%` : t.toFixed(1)
+const fmt = (t: number) => props.kind === 'errors' ? `${Math.round(t * 100)}%` : t.toFixed(1)
 </script>
 
 <template>
