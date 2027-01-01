@@ -21,7 +21,7 @@ const go = async (p, n, c) => {
   await p.goto(`${base}/${n}?clicks=${c}`)
   await p.waitForSelector(`${A}[data-slidev-no="${n}"] .slidev-layout`)
 }
-const total = process.argv[3] ?? 45
+const total = process.argv[3] ?? 46
 const queue = Array.from({ length: +total }, (_, i) => i + 1)
 const shoot = async () => {
   const p = await open()

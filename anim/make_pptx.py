@@ -176,4 +176,4 @@ cp = prs.core_properties
 cp.title, cp.author = "The Missing Middle", "Adithya Maurya K R"
 prs.save(ROOT / "defense.pptx")
 print(f"defense.pptx: {len(ids)} slides, {sum(bool(v) for v in clips.values())} clips, "
-      f"{(ROOT / 'defense.pptx').stat().st_size / 1e6:.0f} MB; backup slides start at {first_of[31]}; " + ", ".join(f"{n} is {first_of[n]}" for n in (32, 41, 42, 43, 44, 45)))
+      f"{(ROOT / 'defense.pptx').stat().st_size / 1e6:.0f} MB; backup slides start at {first_of[31]}; " + ", ".join(f"{n} is {first_of[n]}" for n in (32, 41, 42, 43, 44, 45, 46)))

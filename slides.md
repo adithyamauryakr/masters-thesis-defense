@@ -90,17 +90,21 @@ Three clicks: rationalise, anticipate, transfer.
     <rect x="220" y="32" width="160" height="68" rx="14" fill="#F4F0EC" stroke="#2D7D8B" stroke-width="4"/><text x="300" y="76" fill="#2D7D8B">Plan</text><rect x="416" y="228" width="160" height="68" rx="14" fill="#F4F0EC" stroke="#26292E" stroke-width="4"/><text x="496" y="272" fill="#26292E">Run</text><rect x="220" y="424" width="160" height="68" rx="14" fill="#F4F0EC" stroke="#8F6110" stroke-width="4"/><text x="300" y="468" fill="#8F6110">Analyse</text><rect x="24" y="228" width="160" height="68" rx="14" fill="#F4F0EC" stroke="#A34C3F" stroke-width="4"/><text x="104" y="272" fill="#A34C3F">Decide</text>
     <g v-click="1"><path d="M300 204L300 108" stroke="#2D7D8B" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M300 320L300 416" stroke="#8F6110" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M208 262L192 262" stroke="#A34C3F" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><rect x="212" y="212" width="176" height="100" rx="50" fill="#26292E"/><text x="300" y="271" fill="#fff" style="font-size:27px">mechanism</text></g>
   </svg>
-  <div v-click="1">
+  <div>
+  <LabPhoto />
+  <div v-click="1" class="q">
     <div><b class="teal">Plan</b><p>Which route is likely to work?</p></div>
     <div><b class="gold">Analyse</b><p>Which by-products should we look for?</p></div>
     <div><b class="rust">Decide</b><p>Why did it fail, and what next?</p></div>
+  </div>
   </div>
 </div>
 
 <style>
 .lab { display: grid; grid-template-columns: 600px 1fr; gap: 44px; align-items: center; margin-top: 14px; }
 .lab text { font-family: CMU; font-size: 30px; font-weight: 700; text-anchor: middle; }
-.lab > div > div { margin: 34px 0; } .lab b { font-size: 34px; } .lab p { margin: 4px 0 0; }
+.lab .q > div { margin: 34px 0; } .lab b { font-size: 34px; } .lab p { margin: 4px 0 0; }
+.lab figure + .q > div { margin: 12px 0 0; line-height: 1.2; } .lab figure + .q b { font-size: 30px; } .lab figure + .q p { font-size: 28px; margin: 0; }
 </style>
 
 <!--
@@ -178,6 +182,18 @@ act: Act II
 # Setting the exam
 
 ---
+clicks: 2
+---
+
+# Existing notations: one S<sub>N</sub>2 step, five ways
+
+<Notations />
+
+<p class="src foot">Written for this talk. FlowER: Joung (2025). MechSMILES: Neukomm (2026). SM-SMARTS: Chen (2026)</p>
+
+<!-- 90 s. Entry: same step, five notations; colour = a stored curved arrow. Click 1: what each lacks. Click 2: what MechJSON adds. -->
+
+---
 layout: reel
 reel: MechJson
 ---
@@ -195,18 +211,32 @@ reel: MechJson
 # One schema for what textbooks actually draw
 
 <div class="feat">
-  <div class="box"><div class="im"><img src="/img/c_cr.png"></div><b class="teal">Hapticity</b><p>η<sup>6</sup>: one bond to six carbons</p></div>
-  <div class="box"><div class="im"><img src="/img/c_ts.png"></div><b class="gold">Transition states</b><p>partial bonds</p></div>
-  <div class="box"><div class="im"><img src="/img/c_syn.png"></div><b class="rust">Stereochemistry</b><p>wedge and hash, as drawn</p></div>
-  <div class="box"><div class="im"><img src="/img/c_chain.png"></div><b class="slate">Placeholders</b><p>R groups, chains, tethers</p></div>
+  <div class="box"><div class="im"><img src="/img/c_cr.png"></div><div><b class="teal">Hapticity</b><p>η<sup>6</sup>: one bond, six carbons</p>
+<pre>source: "Cr0"
+target: ["C0", "C1", "C2",
+         "C3", "C4", "C5"]</pre></div></div>
+  <div class="box"><div class="im"><img src="/img/c_ts.png"></div><div><b class="gold">Transition states</b><p>partial bonds</p>
+<pre>source: "C1"
+target: "C2"
+order:  0.5
+bond_class: "partial"</pre></div></div>
+  <div class="box"><div class="im"><img src="/img/c_syn.png"></div><div><b class="rust">Stereochemistry</b><p>wedge and hash, as drawn</p>
+<pre>source: "C0"
+target: "O0"
+stereo: "solid wedge"</pre></div></div>
+  <div class="box"><div class="im"><img src="/img/c_chain.png"></div><div><b class="slate">Placeholders</b><p>R groups, chains, tethers</p>
+<pre>id:     "R0"
+symbol: "R"
+type_label: "r_group"</pre></div></div>
 </div>
 
 <style>
-.feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
-.feat .box { padding: 18px 20px; height: 420px; }
-.feat .im { height: 205px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; padding: 10px; }
-.feat img { max-height: 185px; max-width: 100%; }
-.feat p { font-size: 27px; line-height: 1.3; margin: 10px 0 0; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+.feat .box { padding: 16px 18px; height: 262px; display: grid; grid-template-columns: 184px 1fr; gap: 18px; }
+.feat .im { background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.feat img { max-height: 205px; max-width: 100%; }
+.feat p { font-size: 26px; line-height: 1.2; margin: 2px 0 12px; white-space: nowrap; }
+.feat pre { font-family: 'CMU Mono', monospace; font-size: 22px; line-height: 1.35; margin: 0; background: none; }
 </style>
 
 <!-- 40 s. For the chemists: these are the cases that a plain molecular graph struggles with. Point at the chromium complex first. -->
@@ -231,37 +261,6 @@ reel: MechJson
 </div>
 
 <!-- 50 s. No training or fine-tuning anywhere: only prompts. -->
-
----
-
-# One drawing, stored as pixels or as text
-
-<div class="cols rs" style="margin-top:14px; gap:36px">
-<div class="box">
-  <b class="rust">Raster image (PNG)</b><p class="small slate">a grid of coloured pixels</p>
-  <div class="pic"><img src="/img/carbonyl.png" style="image-rendering:pixelated"></div>
-  <pre>255  255  241  133  255  255  136  235  240
-255  255  222  155  255  255  161  215  255
-255  255  252  116  247  248  115  249  255</pre>
-</div>
-<div v-click class="box">
-  <b class="teal">Vector image (SVG)</b><p class="small slate">a list of shapes with coordinates</p>
-  <div class="pic"><img src="/img/carbonyl.svg"></div>
-  <pre><span>&lt;text x="60" y="24"&gt;<b>O</b>&lt;/text&gt;</span>
-<span>&lt;path d="M57 54V30M63 54V30"/&gt;</span>
-<span class="rust">&lt;path d="M68 44C88 44 90 18 73 17"/&gt;</span></pre>
-</div>
-</div>
-
-<style>
-.rs .box { height: 520px; padding: 20px 26px; }
-.rs .box > p { margin: 0; line-height: 1.3; }
-.rs .pic { background: #fff; border-radius: 8px; height: 262px; margin: 10px 0; display: flex; justify-content: center; }
-.rs .pic img { height: 262px; }
-.rs pre { font-family: 'CMU Mono', monospace; font-size: 23px; line-height: 1.4; margin: 18px 0 0; background: none; }
-</style>
-
-<!-- 35 s. Click 1: the SVG side. -->
 
 ---
 
@@ -685,3 +684,34 @@ table { width: 100%; font-size: 26px; border-collapse: collapse; margin-top: 16p
 th { text-align: left; color: var(--slate); font-weight: 700; }
 th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); }
 </style>
+
+---
+
+# One drawing, stored as pixels or as text
+
+<div class="cols rs" style="margin-top:14px; gap:36px">
+<div class="box">
+  <b class="rust">Raster image (PNG)</b><p class="small slate">a grid of coloured pixels</p>
+  <div class="pic"><img src="/img/carbonyl.png" style="image-rendering:pixelated"></div>
+  <pre>255  255  241  133  255  255  136  235  240
+255  255  222  155  255  255  161  215  255
+255  255  252  116  247  248  115  249  255</pre>
+</div>
+<div v-click class="box">
+  <b class="teal">Vector image (SVG)</b><p class="small slate">a list of shapes with coordinates</p>
+  <div class="pic"><img src="/img/carbonyl.svg"></div>
+  <pre><span>&lt;text x="60" y="24"&gt;<b>O</b>&lt;/text&gt;</span>
+<span>&lt;path d="M57 54V30M63 54V30"/&gt;</span>
+<span class="rust">&lt;path d="M68 44C88 44 90 18 73 17"/&gt;</span></pre>
+</div>
+</div>
+
+<style>
+.rs .box { height: 520px; padding: 20px 26px; }
+.rs .box > p { margin: 0; line-height: 1.3; }
+.rs .pic { background: #fff; border-radius: 8px; height: 262px; margin: 10px 0; display: flex; justify-content: center; }
+.rs .pic img { height: 262px; }
+.rs pre { font-family: 'CMU Mono', monospace; font-size: 23px; line-height: 1.4; margin: 18px 0 0; background: none; }
+</style>
+
+<!-- 35 s. Click 1: the SVG side. -->

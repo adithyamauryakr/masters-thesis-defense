@@ -14,6 +14,7 @@ Presenter view with notes and timer: http://localhost:3030/presenter
 | What you say | `NOTES.md` |
 | Colours, font sizes | `style.css`, and `anim/common.py` for the videos |
 | Result plots | `components/ModelBars.vue`, `components/Ladder.vue`, `components/DotPlot.vue` (numbers: `anim/plot_data.py`) |
+| Notation comparison | `components/Notations.vue` |
 | Atom matching | `components/AtomMap.vue` |
 | Animation speed | `SPEED` in `components/ClipPlayer.vue` |
 | Animations | `anim/story.py`, `anim/algorithms.py` |

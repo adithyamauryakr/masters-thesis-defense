@@ -5,7 +5,7 @@ import { chromium } from 'playwright-chromium'
 import fs from 'node:fs'
 const base = 'http://localhost:3132', W = 1280, H = 720
 const b = await chromium.launch({ channel: 'chrome' })
-const total = +(process.argv[2] ?? 45), pages = {}
+const total = +(process.argv[2] ?? 46), pages = {}
 const queue = Array.from({ length: total }, (_, i) => i + 1)
 await Promise.all([1, 2, 3, 4].map(async () => {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 })).newPage()

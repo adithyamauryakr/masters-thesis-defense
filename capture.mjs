@@ -4,7 +4,7 @@ import fs from 'node:fs'
 const base = 'http://localhost:3132', out = '.pptx-build', FPS = 40
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out)
 const b = await chromium.launch({ channel: 'chrome' })
-const total = +(process.argv[2] ?? 45), states = {}
+const total = +(process.argv[2] ?? 46), states = {}
 const queue = Array.from({ length: total }, (_, i) => i + 1)
 const open = async scale => (await b.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: scale })).newPage()
 const go = async (p, n, c) => {
